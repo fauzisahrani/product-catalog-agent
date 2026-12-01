@@ -1,62 +1,46 @@
-# Product Catalog — starter kit
+# Product Catalog Research Agent
 
-This repo gives you the data layer for the pre-task. You build the agent on top
-of it.
+A LangChain (`1.0.4`) + LangGraph (`1.0.3`) Product Catalog Research Agent built on top of the `CatalogService` starter kit.
 
-**The task itself is on the brief you were sent.** This README covers only what
-is in the box.
+## Project Structure
 
-```
-data/products.json     63 products, 10 categories
-catalog/service.py     the catalog backend your agent calls
-eval/queries.json      20 query -> expected product pairs, for section 5
-```
+- `catalog/` — Untouched starter kit service (`CatalogService`)
+- `data/products.json` — Untouched 63-product catalog
+- `eval/queries.json` — Untouched 20-query evaluation benchmark
+- `eval/run_eval.py` & `eval/eval_results.json` — Baseline vs. tuned hybrid search evaluation
+- `src/state.py` — `AgentState` (`TypedDict`) and `add_shortlist_items` custom reducer (append, merge/sum, replace)
+- `src/services.py` — `HybridSearchEngine` (TF-IDF word/char + keyword + bonuses + confidence threshold) and `<= 2,000`-char payload formatter
+- `src/tools.py` — `search_products` (`async`), `get_product_details`, `add_to_shortlist`, `get_shortlist` (`InjectedState`)
+- `src/middleware.py` — `CatalogAgentMiddleware` (state context injection, latency logging, 2,000-char safety guard)
+- `src/agent.py` — `create_agent` assembly and strict clarification system prompt
+- `tests/` — `test_catalog_service.py` and `test_agent_flows.py`
+- `scripts/generate_demos.py` & `demos/` — 3 multi-turn demo transcripts
 
-## The catalog service
+## Setup
 
-```python
-from catalog import CatalogService, ProductNotFound
-
-svc = CatalogService()
-
-svc.search("hex bolt")                        # ranked rows
-svc.search("cable", category="Cables & Wiring", limit=5, offset=0)
-await svc.search_async("cable")               # same, for async callers
-svc.get_product("P-0001")                     # one row, raises ProductNotFound
-svc.list_categories()                         # every category in the data
-svc.all_products()                            # the whole catalog
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
 ```
 
-`search()` ranks on name, code and description with simple keyword overlap.
-That is all it does. The hybrid scoring, confidence thresholds and
-disambiguation the task asks for are yours to build on top — do not expect this
-layer to do them for you.
+Edit `.env` and set at least one LLM API key (`OPENAI_API_KEY`, `GOOGLE_API_KEY`, or `ANTHROPIC_API_KEY`) for live LLM runs.
 
-## Product schema
+## Run Tests
 
-| field | notes |
-|---|---|
-| `id` | string, stable, the primary key |
-| `code` | the SKU as entered by the merchandising team |
-| `name` | the display name |
-| `category` | free text |
-| `description` | free text, length varies a lot |
-| `price` | number, or `null` |
-| `currency` | ISO code |
-| `uom` | unit of measure — `PCS`, `MTR`, `BOX`, `SET`, `ROL`, `PRS` |
-| `stock` | number, or `null` |
+```powershell
+pytest tests -v
+```
 
-## Before you build on it
+## Run Evaluation & Tuning
 
-This is a real catalog export and it is supplied as-is. **Treat
-`CatalogService` the way you would treat a third-party API you did not write
-and cannot patch:** verify that it does what its signature says before you build
-a feature on top of it, and say in your write-up what you verified and how.
+```powershell
+python eval/run_eval.py
+```
 
-Do not edit `data/products.json` or `catalog/service.py`. If something in either
-one looks wrong to you, that is a finding — put it in the write-up.
+## Generate Demo Transcripts
 
-## Requirements
-
-Python 3.10+. The data layer itself has no third-party dependencies; add
-whatever your agent needs to your own `requirements.txt`.
+```powershell
+python scripts/generate_demos.py
+```
