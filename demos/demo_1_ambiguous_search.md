@@ -12,7 +12,12 @@
   ```
 
 **Assistant:**
-[{'type': 'text', 'text': "Multiple products matched 'cable'. Which product would you like?\n1. PVC Cable 2.5mm (ID: P-0011, SKU: CBL-PVC-25 , Price: 1.75 MYR)\n2. PVC Cable 1.5mm (ID: P-0010, SKU: CBL-PVC-15, Price: 1.1 MYR)\n3. Cable Lug 2.5mm (ID: P-0021, SKU: CBL-LUG-25, Price: 0.22 MYR)\n4. Cable Gland PG16 (ID: P-0018, SKU: CBL-GLD-PG16-BR, Price: 1.55 MYR)\n5. Cable Gland PG16 (ID: P-0017, SKU: CBL-GLD-PG16, Price: 1.3 MYR)", 'extras': {'signature': 'EqMBCqABAVjVB3uNOonlk3cm9FW9c96uoC1XQw3HsfW2abypBvMhdZIcbjAjo7bBbfuHxU62/IaG9vpsAVpuzohmQCYtd99yqwnTb3BUrTYCX4CaTn6GMBvJyZdgrWLFk5AXEPJ8vDMF3oH6xQ0llFREK0815M8A3b0XrbQ6Ddpc5tuZ2hW59JVEMojIjv8yCzCYJcdOCXJmnSosE0f9yFgIxTluow=='}}]
+Multiple products matched 'cable'. Which product would you like?
+1. PVC Cable 2.5mm (ID: P-0011, SKU: CBL-PVC-25 , Price: 1.75 MYR)
+2. PVC Cable 1.5mm (ID: P-0010, SKU: CBL-PVC-15, Price: 1.1 MYR)
+3. Cable Lug 2.5mm (ID: P-0021, SKU: CBL-LUG-25, Price: 0.22 MYR)
+4. Cable Gland PG16 (ID: P-0018, SKU: CBL-GLD-PG16-BR, Price: 1.55 MYR)
+5. Cable Gland PG16 (ID: P-0017, SKU: CBL-GLD-PG16, Price: 1.3 MYR)
 
 **State Snapshot:** `selected_product`=`None`, `shortlist_count`=`0`
 
@@ -26,6 +31,13 @@
   ```
 
 **Assistant:**
-[{'type': 'text', 'text': 'Here are the details for **PVC Cable 2.5mm**:\n- **SKU/Code:** CBL-PVC-25 \n- **Category:** Cables & Wiring\n- **Description:** Single core PVC insulated copper cable, 2.5 sq mm, 450/750V.\n- **Price:** 1.75 MYR per MTR\n- **Stock:** 2,600 MTR available', 'extras': {'signature': 'EqQBCqEBAVjVB3tN3gxOxYSoV4ssL7JI1Blkc2MEJhxJizu66rMTD83+iyIxFlV6tSf2SBc/xl3QXQiKp3S/xIDhU8vB0l72+u1lnnBkaz7VglhjhbwY9p1mPtHfhjMJrJ0E8AAx7ZR1QBIVYoDgAaE3DY9ezCoe/ha0NEPZlMDhKPgo+YRYGIRoY/9Ct5wVWjzpKFAzbcEsTx+K/j9WGXtMXurLK0M='}}]
+Here are the details for **PVC Cable 2.5mm**:
+- **SKU:** CBL-PVC-25 
+- **Category:** Cables & Wiring
+- **Description:** Single core PVC insulated copper cable, 2.5 sq mm, 450/750V.
+- **Price:** 1.75 MYR per MTR
+- **Stock Available:** 2,600 MTR
+
+Would you like to add this to your shortlist?
 
 **State Snapshot:** `selected_product`=`P-0011`, `shortlist_count`=`0`

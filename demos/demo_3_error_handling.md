@@ -12,7 +12,7 @@
   ```
 
 **Assistant:**
-[{'type': 'text', 'text': 'The quantity must be a positive whole number (at least 1). Please specify a valid quantity for product P-0001 that you would like to add to your shortlist.', 'extras': {'signature': 'EqMBCqABAVjVB3ttvhiD4QeztHHmZsS/DkJBsKeTCVnlvlau2fZd0mSiHxLcaxMnqor2EzNVW9d2fIvph9kDuJQ7+ikb6NMxr+vlC787TF1YfzVWsGEGrh7u2tTjC0f3samJlcG4i3mHzt4DJb9T8LrKzFA5MEUuLsf8slB6LoznlAWxCc9gFpfoPecTkznM3BvEiKu1p8i+cgNIZ+VVmoOz5OMxqw=='}}]
+The quantity must be a positive whole number of at least 1. Please provide a valid quantity to add product P-0001 to your shortlist.
 
 **State Snapshot:** `selected_product`=`None`, `shortlist_count`=`0`
 
@@ -26,6 +26,6 @@
   ```
 
 **Assistant:**
-[{'type': 'text', 'text': "Product 'P-9999' was not found in the catalog. Please try searching for a product by name, SKU/code, or description to find a valid product ID.", 'extras': {'signature': 'EqQBCqEBAVjVB3s6lBlXedJyLvda1+Btt55YQoelp7SbSmRTYa1a+eOJYUwv7MOFAupZUCAy6D6oR09WuOvFktniPDxzNf3SmJgpzf91BK/cE9wzXsKO90LGsjA9+gjapO2lc1iOo/ToGIVsm6r5J8HmCg30016jnttnn0ttar0cILaYPZj+eIuNepSm8WHEDjFxBSa8zh+cs14Ds307BP9FIlB1qmo='}}]
+Product 'P-9999' was not found in the catalog. Please search for the product first using a valid name, SKU, or description to get a correct product ID.
 
 **State Snapshot:** `selected_product`=`None`, `shortlist_count`=`0`
